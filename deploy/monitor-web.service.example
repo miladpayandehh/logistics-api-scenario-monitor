@@ -1,0 +1,17 @@
+[Unit]
+Description=Logistics API Scenario Monitor - local report server
+After=network.target
+
+[Service]
+Type=simple
+User=monitor
+Group=monitor
+WorkingDirectory=/opt/logistics-api-scenario-monitor
+ExecStart=/opt/logistics-api-scenario-monitor/deploy/run-worker.sh web
+Restart=on-failure
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
