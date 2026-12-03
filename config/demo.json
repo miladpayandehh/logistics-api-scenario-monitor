@@ -1,0 +1,27 @@
+{
+  "mode": "demo",
+  "api_base_url": "http://127.0.0.1:8081",
+  "enable_mutations": true,
+  "timeout_seconds": 5,
+  "slow_ms": 6000,
+  "slow_alert_services": [
+    "pricing"
+  ],
+  "tracking_anchors": {
+    "v3": "demo-anchor-v3",
+    "v4": "demo-anchor-v4"
+  },
+  "quote_fixture": {
+    "weight_grams": 1000,
+    "origin": "demo-a",
+    "destination": "demo-b"
+  },
+  "order_fixture": {
+    "description": "Synthetic parcel"
+  },
+  "cancel_scan_limit": 8,
+  "contract_batch_limit": 12,
+  "verify_batch_limit": 4,
+  "dashboard_host": "127.0.0.1",
+  "dashboard_port": 8080
+}
