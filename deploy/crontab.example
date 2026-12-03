@@ -1,1 +1,27 @@
+# Install via crontab -e only after live adapter review. Replace the example path.
+SHELL=/bin/sh
+PATH=/usr/bin:/bin
+ROOT=/opt/logistics-api-scenario-monitor
+
+* * * * * "$ROOT/deploy/run-worker.sh" auth >> "$ROOT/state/cron.log" 2>&1
+* * * * * sleep 3; "$ROOT/deploy/run-worker.sh" probe v3 pricing >> "$ROOT/state/cron.log" 2>&1
+* * * * * sleep 6; "$ROOT/deploy/run-worker.sh" probe v3 tracking >> "$ROOT/state/cron.log" 2>&1
+* * * * * sleep 16; "$ROOT/deploy/run-worker.sh" probe v3 create >> "$ROOT/state/cron.log" 2>&1
+* * * * * sleep 34; "$ROOT/deploy/run-worker.sh" probe v3 cancel >> "$ROOT/state/cron.log" 2>&1
+* * * * * sleep 24; "$ROOT/deploy/run-worker.sh" contracts v3 >> "$ROOT/state/cron.log" 2>&1
+* * * * * sleep 47; "$ROOT/deploy/run-worker.sh" verify v3 >> "$ROOT/state/cron.log" 2>&1
+* * * * * sleep 5; "$ROOT/deploy/run-worker.sh" probe v4 pricing >> "$ROOT/state/cron.log" 2>&1
+* * * * * sleep 8; "$ROOT/deploy/run-worker.sh" probe v4 tracking >> "$ROOT/state/cron.log" 2>&1
+* * * * * sleep 18; "$ROOT/deploy/run-worker.sh" probe v4 create >> "$ROOT/state/cron.log" 2>&1
+* * * * * sleep 36; "$ROOT/deploy/run-worker.sh" probe v4 cancel >> "$ROOT/state/cron.log" 2>&1
+* * * * * sleep 26; "$ROOT/deploy/run-worker.sh" contracts v4 >> "$ROOT/state/cron.log" 2>&1
+* * * * * sleep 49; "$ROOT/deploy/run-worker.sh" verify v4 >> "$ROOT/state/cron.log" 2>&1
+* * * * * "$ROOT/deploy/run-worker.sh" alerts >> "$ROOT/state/cron.log" 2>&1
+* * * * * sleep 2; "$ROOT/deploy/run-worker.sh" deliver >> "$ROOT/state/cron.log" 2>&1
+* * * * * sleep 15; "$ROOT/deploy/run-worker.sh" alerts >> "$ROOT/state/cron.log" 2>&1
+* * * * * sleep 17; "$ROOT/deploy/run-worker.sh" deliver >> "$ROOT/state/cron.log" 2>&1
+* * * * * sleep 30; "$ROOT/deploy/run-worker.sh" alerts >> "$ROOT/state/cron.log" 2>&1
+* * * * * sleep 32; "$ROOT/deploy/run-worker.sh" deliver >> "$ROOT/state/cron.log" 2>&1
+* * * * * sleep 45; "$ROOT/deploy/run-worker.sh" alerts >> "$ROOT/state/cron.log" 2>&1
+* * * * * sleep 47; "$ROOT/deploy/run-worker.sh" deliver >> "$ROOT/state/cron.log" 2>&1
 
